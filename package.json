@@ -27,6 +27,9 @@
     "react-dom": "^18.3.0",
     "uuid": "^9.0.1"
   },
+  "prisma": {
+    "seed": "tsx prisma/seed.ts"
+  },
   "devDependencies": {
     "@types/bcryptjs": "^2.4.6",
     "@types/formidable": "^3.4.5",

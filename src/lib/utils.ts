@@ -1,11 +1,25 @@
 // Funções utilitárias gerais do sistema - Controle Parental
 
-import { v4 as uuidv4 } from 'uuid';
 import { NextRequest } from 'next/server';
 
-/** Gerar token único para link de check-in */
+const _adjetivos = [
+  'azul', 'verde', 'solar', 'lunar', 'cristal', 'sereno', 'veloz',
+  'nobre', 'livre', 'vivo', 'claro', 'fundo', 'puro', 'bravo', 'alto',
+  'leve', 'forte', 'pleno', 'rico', 'suave', 'calmo', 'vasto', 'belo',
+];
+
+const _substantivos = [
+  'aguia', 'rio', 'pico', 'vale', 'mar', 'ceu', 'sol', 'lago',
+  'ilha', 'arco', 'eco', 'onda', 'brisa', 'rocha', 'praia', 'campo',
+  'monte', 'selva', 'nuvem', 'estrela', 'raio', 'vento', 'terra', 'flor',
+];
+
+/** Gerar token legível para link de check-in (ex: aguia-cristal-4829) */
 export function generateCheckinToken(): string {
-  return uuidv4();
+  const subst = _substantivos[Math.floor(Math.random() * _substantivos.length)];
+  const adj   = _adjetivos[Math.floor(Math.random() * _adjetivos.length)];
+  const num   = Math.floor(1000 + Math.random() * 9000); // 4 dígitos
+  return `${subst}-${adj}-${num}`;
 }
 
 /** Obter IP do usuário a partir do request */
